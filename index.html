@@ -3,1440 +3,474 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>守艺人 · 非遗传承平台</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;600;700;900&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet">
+<title>守艺人 · 福州漆艺传承平台</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;600;700;900&family=Noto+Sans+SC:wght@300;400;500&family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --ink: #1a1208;
-    --ink-light: #3d2e1a;
-    --ink-faint: #6b5a45;
-    --paper: #f5f0e8;
-    --paper-dark: #ede5d4;
-    --paper-warm: #faf7f0;
-    --vermilion: #c0392b;
-    --vermilion-light: #e74c3c;
-    --gold: #9a7d3a;
-    --gold-light: #c9a84c;
-    --seal: #c0392b;
-  }
-
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-
-  body {
-    background: var(--paper);
-    color: var(--ink);
-    font-family: 'Noto Serif SC', serif;
-    overflow-x: hidden;
-    cursor: default;
-  }
-
-  /* NOISE TEXTURE OVERLAY */
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
-    pointer-events: none;
-    z-index: 1000;
-    opacity: 0.6;
-  }
-
-  /* NAVIGATION */
-  nav {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    z-index: 100;
-    padding: 18px 48px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background: rgba(245,240,232,0.92);
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid rgba(154,125,58,0.2);
-  }
-
-  .nav-logo {
-    display: flex;
-    align-items: baseline;
-    gap: 10px;
-    text-decoration: none;
-  }
-
-  .nav-logo-cn {
-    font-size: 22px;
-    font-weight: 700;
-    color: var(--ink);
-    letter-spacing: 6px;
-  }
-
-  .nav-logo-seal {
-    width: 28px; height: 28px;
-    background: var(--seal);
-    color: white;
-    font-size: 10px;
-    font-weight: 700;
-    display: flex; align-items: center; justify-content: center;
-    letter-spacing: 1px;
-    border-radius: 2px;
-  }
-
-  .nav-links {
-    display: flex;
-    gap: 36px;
-    list-style: none;
-  }
-
-  .nav-links a {
-    text-decoration: none;
-    color: var(--ink-faint);
-    font-size: 14px;
-    font-weight: 400;
-    letter-spacing: 2px;
-    font-family: 'Noto Sans SC', sans-serif;
-    transition: color 0.2s;
-    position: relative;
-  }
-
-  .nav-links a::after {
-    content: '';
-    position: absolute;
-    bottom: -2px; left: 0; right: 0;
-    height: 1px;
-    background: var(--vermilion);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.3s;
-  }
-
-  .nav-links a:hover { color: var(--ink); }
-  .nav-links a:hover::after { transform: scaleX(1); }
-
-  /* PAGES */
-  .page { display: none; min-height: 100vh; }
-  .page.active { display: block; }
-
-  /* ════════════════════════════ HOME ════════════════════════════ */
-  #home {
-    padding-top: 0;
-  }
-
-  /* HERO */
-  .hero {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    position: relative;
-    overflow: hidden;
-    padding: 120px 80px 80px;
-  }
-
-  .hero-bg {
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-  }
-
-  .hero-bg svg {
-    width: 100%; height: 100%;
-    opacity: 0.12;
-  }
-
-  .hero-lines {
-    position: absolute;
-    right: 80px; top: 100px;
-    display: flex;
-    gap: 20px;
-    opacity: 0.15;
-  }
-
-  .hero-line {
-    width: 1px;
-    height: 60vh;
-    background: linear-gradient(to bottom, transparent, var(--ink) 30%, var(--ink) 70%, transparent);
-  }
-
-  .hero-content {
-    position: relative;
-    z-index: 2;
-    max-width: 680px;
-  }
-
-  .hero-eyebrow {
-    font-family: 'Noto Sans SC', sans-serif;
-    font-size: 12px;
-    font-weight: 500;
-    letter-spacing: 5px;
-    color: var(--vermilion);
-    margin-bottom: 28px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-
-  .hero-eyebrow::before {
-    content: '';
-    width: 30px; height: 1px;
-    background: var(--vermilion);
-  }
-
-  .hero-title {
-    font-size: clamp(56px, 8vw, 108px);
-    font-weight: 900;
-    line-height: 1;
-    letter-spacing: 0.1em;
-    color: var(--ink);
-    margin-bottom: 12px;
-  }
-
-  .hero-subtitle-en {
-    font-family: 'Noto Sans SC', sans-serif;
-    font-size: 13px;
-    font-weight: 300;
-    letter-spacing: 8px;
-    color: var(--ink-faint);
-    margin-bottom: 40px;
-    text-transform: uppercase;
-  }
-
-  .hero-desc {
-    font-size: 16px;
-    line-height: 2.2;
-    color: var(--ink-light);
-    font-weight: 300;
-    max-width: 480px;
-    margin-bottom: 52px;
-    border-left: 2px solid var(--gold);
-    padding-left: 20px;
-  }
-
-  .hero-cta {
-    display: inline-flex;
-    align-items: center;
-    gap: 14px;
-    padding: 14px 36px;
-    background: var(--ink);
-    color: var(--paper);
-    text-decoration: none;
-    font-family: 'Noto Sans SC', sans-serif;
-    font-size: 14px;
-    font-weight: 500;
-    letter-spacing: 3px;
-    cursor: pointer;
-    border: none;
-    transition: all 0.3s;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .hero-cta::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: var(--vermilion);
-    transform: translateX(-101%);
-    transition: transform 0.4s cubic-bezier(0.4,0,0.2,1);
-  }
-
-  .hero-cta:hover::before { transform: translateX(0); }
-  .hero-cta span { position: relative; z-index: 1; }
-  .hero-cta .arrow { position: relative; z-index: 1; font-size: 18px; }
-
-  .hero-stats {
-    position: absolute;
-    bottom: 60px; right: 80px;
-    display: flex;
-    gap: 48px;
-    z-index: 2;
-  }
-
-  .stat {
-    text-align: right;
-  }
-
-  .stat-number {
-    font-size: 36px;
-    font-weight: 700;
-    color: var(--ink);
-    line-height: 1;
-  }
-
-  .stat-label {
-    font-family: 'Noto Sans SC', sans-serif;
-    font-size: 11px;
-    letter-spacing: 2px;
-    color: var(--ink-faint);
-    margin-top: 4px;
-  }
-
-  .hero-seal {
-    position: absolute;
-    right: 200px;
-    top: 50%;
-    transform: translateY(-50%) rotate(-8deg);
-    width: 100px; height: 100px;
-    border: 3px solid var(--vermilion);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    opacity: 0.18;
-    z-index: 2;
-  }
-
-  .hero-seal-text {
-    color: var(--vermilion);
-    font-size: 22px;
-    font-weight: 700;
-    letter-spacing: 4px;
-    line-height: 1.4;
-    text-align: center;
-  }
-
-  /* ABOUT STRIP */
-  .about-strip {
-    background: var(--ink);
-    color: var(--paper);
-    padding: 60px 80px;
-    display: grid;
-    grid-template-columns: 1fr 2px 1fr 2px 1fr;
-    gap: 0;
-    align-items: center;
-  }
-
-  .about-strip-divider {
-    background: rgba(245,240,232,0.15);
-    height: 60px;
-    justify-self: center;
-  }
-
-  .about-item {
-    padding: 0 48px;
-    text-align: center;
-  }
-
-  .about-item-icon {
-    font-size: 28px;
-    margin-bottom: 12px;
-    opacity: 0.8;
-  }
-
-  .about-item h3 {
-    font-size: 15px;
-    font-weight: 600;
-    letter-spacing: 3px;
-    margin-bottom: 10px;
-    color: var(--gold-light);
-  }
-
-  .about-item p {
-    font-family: 'Noto Sans SC', sans-serif;
-    font-size: 13px;
-    line-height: 1.9;
-    color: rgba(245,240,232,0.65);
-    font-weight: 300;
-  }
-
-  /* FEATURED */
-  .featured {
-    padding: 100px 80px;
-  }
-
-  .section-header {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    margin-bottom: 60px;
-  }
-
-  .section-eyebrow {
-    font-family: 'Noto Sans SC', sans-serif;
-    font-size: 11px;
-    letter-spacing: 5px;
-    color: var(--vermilion);
-    margin-bottom: 10px;
-    text-transform: uppercase;
-  }
-
-  .section-title {
-    font-size: 36px;
-    font-weight: 700;
-    letter-spacing: 4px;
-    color: var(--ink);
-    line-height: 1.2;
-  }
-
-  .section-title span {
-    color: var(--gold);
-  }
-
-  .section-more {
-    font-family: 'Noto Sans SC', sans-serif;
-    font-size: 12px;
-    letter-spacing: 3px;
-    color: var(--ink-faint);
-    text-decoration: none;
-    border-bottom: 1px solid var(--ink-faint);
-    padding-bottom: 2px;
-    cursor: pointer;
-    transition: color 0.2s, border-color 0.2s;
-    background: none; border-top: none; border-left: none; border-right: none;
-  }
-
-  .section-more:hover { color: var(--vermilion); border-color: var(--vermilion); }
-
-  .craftsmen-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 2px;
-    background: var(--paper-dark);
-  }
-
-  .craftsman-card {
-    background: var(--paper-warm);
-    cursor: pointer;
-    overflow: hidden;
-    position: relative;
-    transition: all 0.4s;
-  }
-
-  .craftsman-card:first-child {
-    grid-row: span 2;
-  }
-
-  .card-image-wrap {
-    overflow: hidden;
-    position: relative;
-    height: 200px;
-  }
-
-  .craftsman-card:first-child .card-image-wrap {
-    height: 380px;
-  }
-
-  .card-img-placeholder {
-    width: 100%; height: 100%;
-    background: linear-gradient(135deg, var(--paper-dark) 0%, #d4c9b0 100%);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-    overflow: hidden;
-    transition: transform 0.5s cubic-bezier(0.4,0,0.2,1);
-  }
-
-  .craftsman-card:hover .card-img-placeholder {
-    transform: scale(1.04);
-  }
-
-  .card-img-placeholder::before {
-    content: attr(data-char);
-    font-size: 72px;
-    font-weight: 900;
-    color: rgba(26,18,8,0.08);
-    letter-spacing: -4px;
-  }
-
-  .card-tag {
-    position: absolute;
-    top: 16px; left: 16px;
-    background: var(--vermilion);
-    color: white;
-    font-family: 'Noto Sans SC', sans-serif;
-    font-size: 10px;
-    font-weight: 500;
-    letter-spacing: 2px;
-    padding: 4px 10px;
-  }
-
-  .card-body {
-    padding: 24px 28px 28px;
-  }
-
-  .card-craft {
-    font-family: 'Noto Sans SC', sans-serif;
-    font-size: 11px;
-    letter-spacing: 3px;
-    color: var(--gold);
-    margin-bottom: 8px;
-  }
-
-  .card-name {
-    font-size: 22px;
-    font-weight: 700;
-    letter-spacing: 3px;
-    color: var(--ink);
-    margin-bottom: 8px;
-  }
-
-  .craftsman-card:first-child .card-name {
-    font-size: 28px;
-  }
-
-  .card-region {
-    font-family: 'Noto Sans SC', sans-serif;
-    font-size: 12px;
-    color: var(--ink-faint);
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    margin-bottom: 14px;
-  }
-
-  .card-desc {
-    font-family: 'Noto Sans SC', sans-serif;
-    font-size: 13px;
-    line-height: 1.9;
-    color: var(--ink-light);
-    font-weight: 300;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
-
-  .craftsman-card:first-child .card-desc {
-    -webkit-line-clamp: 4;
-  }
-
-  .card-arrow {
-    position: absolute;
-    bottom: 24px; right: 24px;
-    width: 36px; height: 36px;
-    border: 1px solid var(--ink-faint);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 14px;
-    color: var(--ink-faint);
-    opacity: 0;
-    transform: translate(4px, 4px);
-    transition: all 0.3s;
-  }
-
-  .craftsman-card:hover .card-arrow {
-    opacity: 1;
-    transform: translate(0, 0);
-    border-color: var(--vermilion);
-    color: var(--vermilion);
-  }
-
-  /* QUOTE SECTION */
-  .quote-section {
-    padding: 80px;
-    background: var(--paper-dark);
-    text-align: center;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .quote-section::before, .quote-section::after {
-    content: '守';
-    position: absolute;
-    font-size: 300px;
-    font-weight: 900;
-    color: rgba(26,18,8,0.03);
-    line-height: 1;
-    top: -40px;
-  }
-
-  .quote-section::before { left: -40px; }
-  .quote-section::after { content: '艺'; right: -40px; }
-
-  .quote-text {
-    font-size: 24px;
-    font-weight: 300;
-    line-height: 2.2;
-    letter-spacing: 4px;
-    color: var(--ink-light);
-    max-width: 600px;
-    margin: 0 auto 20px;
-    position: relative;
-    z-index: 1;
-  }
-
-  .quote-source {
-    font-family: 'Noto Sans SC', sans-serif;
-    font-size: 12px;
-    letter-spacing: 3px;
-    color: var(--gold);
-    position: relative;
-    z-index: 1;
-  }
-
-  /* ════════════════════════════ LIST ════════════════════════════ */
-  #list {
-    padding-top: 100px;
-  }
-
-  .list-hero {
-    padding: 60px 80px 50px;
-    border-bottom: 1px solid var(--paper-dark);
-    position: relative;
-  }
-
-  .list-hero-bg-char {
-    position: absolute;
-    right: 80px; bottom: -20px;
-    font-size: 180px;
-    font-weight: 900;
-    color: rgba(26,18,8,0.04);
-    line-height: 1;
-    pointer-events: none;
-  }
-
-  .list-hero h1 {
-    font-size: 48px;
-    font-weight: 700;
-    letter-spacing: 8px;
-    margin-bottom: 12px;
-  }
-
-  .list-hero p {
-    font-family: 'Noto Sans SC', sans-serif;
-    font-size: 14px;
-    color: var(--ink-faint);
-    letter-spacing: 2px;
-  }
-
-  .filter-bar {
-    padding: 24px 80px;
-    display: flex;
-    gap: 12px;
-    border-bottom: 1px solid var(--paper-dark);
-    flex-wrap: wrap;
-    align-items: center;
-  }
-
-  .filter-label {
-    font-family: 'Noto Sans SC', sans-serif;
-    font-size: 12px;
-    letter-spacing: 2px;
-    color: var(--ink-faint);
-    margin-right: 4px;
-  }
-
-  .filter-btn {
-    padding: 6px 16px;
-    border: 1px solid var(--paper-dark);
-    background: transparent;
-    color: var(--ink-faint);
-    font-family: 'Noto Sans SC', sans-serif;
-    font-size: 12px;
-    letter-spacing: 1px;
-    cursor: pointer;
-    transition: all 0.2s;
-    border-radius: 0;
-  }
-
-  .filter-btn:hover, .filter-btn.active {
-    background: var(--ink);
-    color: var(--paper);
-    border-color: var(--ink);
-  }
-
-  .list-grid {
-    padding: 48px 80px 80px;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 2px;
-    background: var(--paper-dark);
-  }
-
-  .list-card {
-    background: var(--paper-warm);
-    cursor: pointer;
-    overflow: hidden;
-    transition: all 0.3s;
-    position: relative;
-  }
-
-  .list-card-img {
-    height: 220px;
-    overflow: hidden;
-  }
-
-  .list-card-body {
-    padding: 22px 24px 24px;
-  }
-
-  .list-card-craft {
-    font-family: 'Noto Sans SC', sans-serif;
-    font-size: 11px;
-    letter-spacing: 3px;
-    color: var(--gold);
-    margin-bottom: 6px;
-  }
-
-  .list-card-name {
-    font-size: 22px;
-    font-weight: 700;
-    letter-spacing: 3px;
-    margin-bottom: 6px;
-  }
-
-  .list-card-region {
-    font-family: 'Noto Sans SC', sans-serif;
-    font-size: 12px;
-    color: var(--ink-faint);
-    margin-bottom: 14px;
-    display: flex; align-items: center; gap: 4px;
-  }
-
-  .list-card-desc {
-    font-family: 'Noto Sans SC', sans-serif;
-    font-size: 13px;
-    line-height: 1.9;
-    color: var(--ink-light);
-    font-weight: 300;
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
-
-  .list-card-footer {
-    padding: 14px 24px;
-    border-top: 1px solid var(--paper-dark);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-
-  .level-badge {
-    font-family: 'Noto Sans SC', sans-serif;
-    font-size: 10px;
-    letter-spacing: 1px;
-    padding: 3px 10px;
-    border: 1px solid;
-  }
-
-  .level-national { color: var(--vermilion); border-color: var(--vermilion); }
-  .level-provincial { color: var(--gold); border-color: var(--gold); }
-
-  .card-view-btn {
-    font-family: 'Noto Sans SC', sans-serif;
-    font-size: 11px;
-    letter-spacing: 2px;
-    color: var(--ink-faint);
-    display: flex; align-items: center; gap: 6px;
-    transition: color 0.2s;
-  }
-
-  .list-card:hover .card-view-btn { color: var(--vermilion); }
-
-  /* ════════════════════════════ DETAIL ════════════════════════════ */
-  #detail {
-    padding-top: 80px;
-  }
-
-  .detail-back {
-    padding: 20px 80px;
-    border-bottom: 1px solid var(--paper-dark);
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-family: 'Noto Sans SC', sans-serif;
-    font-size: 12px;
-    letter-spacing: 2px;
-    color: var(--ink-faint);
-    cursor: pointer;
-    transition: color 0.2s;
-    background: none; border-top: none; border-left: none; border-right: none;
-    width: 100%;
-    text-align: left;
-  }
-  .detail-back:hover { color: var(--vermilion); }
-
-  .detail-hero {
-    display: grid;
-    grid-template-columns: 420px 1fr;
-    min-height: 70vh;
-  }
-
-  .detail-img-col {
-    position: relative;
-    overflow: hidden;
-  }
-
-  .detail-img-col .card-img-placeholder {
-    height: 100%;
-    min-height: 500px;
-  }
-
-  .detail-img-col .card-img-placeholder::before {
-    font-size: 150px;
-    color: rgba(26,18,8,0.06);
-  }
-
-  .detail-level-tag {
-    position: absolute;
-    top: 24px; left: 24px;
-    background: var(--vermilion);
-    color: white;
-    font-family: 'Noto Sans SC', sans-serif;
-    font-size: 11px;
-    letter-spacing: 2px;
-    padding: 6px 14px;
-  }
-
-  .detail-info-col {
-    padding: 60px 72px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    position: relative;
-  }
-
-  .detail-craft {
-    font-family: 'Noto Sans SC', sans-serif;
-    font-size: 12px;
-    letter-spacing: 4px;
-    color: var(--gold);
-    margin-bottom: 16px;
-  }
-
-  .detail-name {
-    font-size: 56px;
-    font-weight: 900;
-    letter-spacing: 8px;
-    color: var(--ink);
-    line-height: 1;
-    margin-bottom: 6px;
-  }
-
-  .detail-name-en {
-    font-family: 'Noto Sans SC', sans-serif;
-    font-size: 13px;
-    font-weight: 300;
-    letter-spacing: 4px;
-    color: var(--ink-faint);
-    margin-bottom: 36px;
-    text-transform: uppercase;
-  }
-
-  .detail-meta {
-    display: flex;
-    gap: 32px;
-    margin-bottom: 36px;
-    padding-bottom: 36px;
-    border-bottom: 1px solid var(--paper-dark);
-  }
-
-  .meta-label {
-    font-family: 'Noto Sans SC', sans-serif;
-    font-size: 10px;
-    letter-spacing: 2px;
-    color: var(--ink-faint);
-    margin-bottom: 4px;
-  }
-
-  .meta-value {
-    font-size: 15px;
-    font-weight: 600;
-    letter-spacing: 2px;
-    color: var(--ink);
-  }
-
-  .detail-bio {
-    font-family: 'Noto Sans SC', sans-serif;
-    font-size: 14px;
-    line-height: 2.4;
-    color: var(--ink-light);
-    font-weight: 300;
-    margin-bottom: 40px;
-  }
-
-  .detail-tags {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-    margin-bottom: 40px;
-  }
-
-  .detail-tag {
-    padding: 5px 14px;
-    border: 1px solid var(--paper-dark);
-    font-family: 'Noto Sans SC', sans-serif;
-    font-size: 11px;
-    letter-spacing: 1px;
-    color: var(--ink-faint);
-  }
-
-  .detail-contact {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    padding: 12px 28px;
-    background: var(--vermilion);
-    color: white;
-    font-family: 'Noto Sans SC', sans-serif;
-    font-size: 13px;
-    font-weight: 500;
-    letter-spacing: 3px;
-    border: none;
-    cursor: pointer;
-    transition: background 0.3s;
-    align-self: flex-start;
-  }
-
-  .detail-contact:hover { background: var(--ink); }
-
-  .detail-works {
-    padding: 60px 80px;
-    border-top: 1px solid var(--paper-dark);
-  }
-
-  .detail-works h2 {
-    font-size: 24px;
-    font-weight: 700;
-    letter-spacing: 5px;
-    margin-bottom: 32px;
-    color: var(--ink);
-  }
-
-  .works-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 2px;
-    background: var(--paper-dark);
-  }
-
-  .work-item {
-    background: var(--paper-warm);
-    overflow: hidden;
-  }
-
-  .work-img {
-    height: 180px;
-    background: linear-gradient(135deg, var(--paper-dark) 0%, #c9bda3 100%);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 48px;
-    color: rgba(26,18,8,0.6);
-    font-weight: 900;
-    transition: transform 0.4s;
-    overflow: hidden;
-  }
-
-  .work-item:hover .work-img { transform: scale(1.04); }
-
-  .work-info {
-    padding: 16px 18px;
-  }
-
-  .work-title {
-    font-size: 15px;
-    font-weight: 600;
-    letter-spacing: 2px;
-    margin-bottom: 4px;
-  }
-
-  .work-year {
-    font-family: 'Noto Sans SC', sans-serif;
-    font-size: 11px;
-    color: var(--ink-faint);
-    letter-spacing: 1px;
-  }
-
-  .detail-seal {
-    position: absolute;
-    right: 60px; bottom: 60px;
-    width: 72px; height: 72px;
-    border: 2px solid var(--vermilion);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    opacity: 0.2;
-    transform: rotate(6deg);
-  }
-
-  .detail-seal span {
-    color: var(--vermilion);
-    font-size: 14px;
-    font-weight: 700;
-    letter-spacing: 2px;
-    line-height: 1.5;
-    text-align: center;
-  }
-
-  /* FOOTER */
-  footer {
-    background: var(--ink);
-    color: var(--paper);
-    padding: 40px 80px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-
-  .footer-logo {
-    font-size: 20px;
-    font-weight: 700;
-    letter-spacing: 6px;
-    opacity: 0.9;
-  }
-
-  .footer-copy {
-    font-family: 'Noto Sans SC', sans-serif;
-    font-size: 12px;
-    letter-spacing: 2px;
-    opacity: 0.4;
-  }
-
-  /* Animations */
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(24px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  .fade-up {
-    animation: fadeUp 0.7s cubic-bezier(0.4,0,0.2,1) both;
-  }
-
-  .delay-1 { animation-delay: 0.1s; }
-  .delay-2 { animation-delay: 0.22s; }
-  .delay-3 { animation-delay: 0.34s; }
-  .delay-4 { animation-delay: 0.46s; }
-
-  /* Responsive */
-  @media (max-width: 900px) {
-    nav { padding: 14px 24px; }
-    .nav-links { gap: 20px; }
-    .hero { padding: 110px 28px 60px; }
-    .hero-stats { position: static; margin-top: 40px; gap: 28px; }
-    .hero-seal, .hero-lines { display: none; }
-    .about-strip { grid-template-columns: 1fr; padding: 40px 24px; gap: 32px; }
-    .about-strip-divider { display: none; }
-    .about-item { padding: 0; }
-    .featured { padding: 60px 24px; }
-    .craftsmen-grid { grid-template-columns: 1fr; }
-    .craftsman-card:first-child { grid-row: auto; }
-    .craftsman-card:first-child .card-image-wrap { height: 240px; }
-    .quote-section { padding: 60px 24px; }
-    .quote-text { font-size: 18px; letter-spacing: 2px; }
-    .list-hero { padding: 40px 24px; }
-    .list-hero h1 { font-size: 36px; letter-spacing: 4px; }
-    .filter-bar { padding: 18px 24px; }
-    .list-grid { padding: 30px 24px 60px; }
-    .detail-hero { grid-template-columns: 1fr; }
-    .detail-img-col .card-img-placeholder { min-height: 320px; }
-    .detail-info-col { padding: 40px 28px; }
-    .detail-name { font-size: 40px; letter-spacing: 4px; }
-    .detail-meta { flex-wrap: wrap; gap: 20px; }
-    .detail-works { padding: 40px 24px; }
-    .works-grid { grid-template-columns: 1fr; }
-    footer { flex-direction: column; gap: 16px; padding: 30px 24px; text-align: center; }
-  }
+:root{--red:#8B1A1A;--red2:#6B1212;--gold:#C9973A;--goldl:#E8C068;--ink:#1C1208;--ink2:#3A2A14;--ink3:#6B5234;--paper:#F7F2E8;--paper2:#EDE5D2;--paper3:#E2D5BC;--cream:#FAF6EE;}
+*{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}
+body{background:var(--paper);color:var(--ink);font-family:'Noto Serif SC',serif;overflow-x:hidden;}
+nav{position:fixed;top:0;left:0;right:0;z-index:200;height:62px;padding:0 52px;display:flex;align-items:center;justify-content:space-between;background:rgba(28,18,8,.94);backdrop-filter:blur(12px);border-bottom:1px solid rgba(201,151,58,.18);}
+.nav-brand{display:flex;align-items:center;gap:12px;cursor:pointer;}
+.nav-seal{width:30px;height:30px;background:var(--red);display:flex;align-items:center;justify-content:center;font-family:'Ma Shan Zheng',serif;font-size:14px;color:#fff;}
+.nav-name{font-size:16px;font-weight:700;color:var(--paper);letter-spacing:5px;}
+.nav-sub{font-family:'Noto Sans SC',sans-serif;font-size:9px;letter-spacing:3px;color:var(--gold);opacity:.8;}
+.nav-links{display:flex;gap:24px;list-style:none;}
+.nav-links a{font-family:'Noto Sans SC',sans-serif;font-size:12px;letter-spacing:2px;color:rgba(247,242,232,.55);text-decoration:none;cursor:pointer;transition:color .2s;}
+.nav-links a:hover{color:var(--goldl);}
+.page{display:none;}.page.active{display:block;}
+/* HERO */
+.hero{min-height:100vh;background:var(--ink);position:relative;overflow:hidden;display:flex;align-items:center;}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 55% 75% at 72% 42%,rgba(139,26,26,.32) 0%,transparent 68%);}
+.hero-bigchar{position:absolute;right:100px;top:50%;transform:translateY(-50%);font-family:'Ma Shan Zheng',serif;font-size:300px;color:rgba(139,26,26,.07);line-height:1;pointer-events:none;user-select:none;}
+.hero-content{position:relative;z-index:2;padding:140px 80px 100px;max-width:680px;}
+.hero-tag{display:inline-flex;align-items:center;gap:10px;margin-bottom:30px;}
+.htag-line{width:26px;height:1px;background:var(--red);}
+.htag-text{font-family:'Noto Sans SC',sans-serif;font-size:11px;letter-spacing:5px;color:var(--red);text-transform:uppercase;}
+.hero-title{font-family:'Ma Shan Zheng',serif;font-size:clamp(60px,9vw,110px);color:var(--paper);line-height:1.05;letter-spacing:.06em;margin-bottom:8px;}
+.hero-title em{color:var(--gold);font-style:normal;}
+.hero-en{font-family:'Noto Sans SC',sans-serif;font-size:11px;letter-spacing:7px;color:rgba(247,242,232,.3);margin-bottom:38px;text-transform:uppercase;}
+.hero-desc{font-size:14px;line-height:2.5;color:rgba(247,242,232,.6);font-weight:300;max-width:440px;margin-bottom:48px;padding-left:16px;border-left:2px solid var(--red);}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;}
+.btn-p{display:inline-flex;align-items:center;gap:8px;padding:12px 30px;background:var(--red);color:#fff;font-family:'Noto Sans SC',sans-serif;font-size:12px;letter-spacing:3px;border:none;cursor:pointer;transition:background .3s;}
+.btn-p:hover{background:var(--red2);}
+.btn-o{display:inline-flex;align-items:center;gap:8px;padding:12px 30px;background:transparent;color:var(--gold);font-family:'Noto Sans SC',sans-serif;font-size:12px;letter-spacing:3px;border:1px solid rgba(201,151,58,.35);cursor:pointer;transition:all .3s;}
+.btn-o:hover{border-color:var(--gold);background:rgba(201,151,58,.08);}
+.hero-stats{position:absolute;right:72px;bottom:72px;z-index:2;display:flex;gap:36px;}
+.hstat-num{font-size:36px;font-weight:700;color:var(--goldl);line-height:1;}
+.hstat-label{font-family:'Noto Sans SC',sans-serif;font-size:10px;letter-spacing:2px;color:rgba(247,242,232,.35);margin-top:4px;text-align:right;}
+/* SECTIONS */
+.sec{padding:92px 80px;}
+.slabel{font-family:'Noto Sans SC',sans-serif;font-size:10px;letter-spacing:6px;color:var(--red);margin-bottom:10px;text-transform:uppercase;}
+.stitle{font-size:32px;font-weight:700;letter-spacing:4px;color:var(--ink);margin-bottom:6px;}
+.stitle span{color:var(--gold);}
+.sdiv{width:44px;height:2px;background:linear-gradient(to right,var(--red),transparent);margin-bottom:44px;}
+/* ORIGIN */
+.origin-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start;}
+.origin-text p{font-size:14px;line-height:2.6;color:var(--ink2);font-weight:300;margin-bottom:18px;}
+.origin-quote{background:var(--paper2);border-left:3px solid var(--red);padding:18px 22px;margin-top:24px;font-size:13px;line-height:2;color:var(--ink3);font-style:italic;}
+.geo-card{background:var(--paper2);border:1px solid var(--paper3);padding:24px 24px 18px;margin-bottom:14px;}
+.geo-title{font-size:15px;font-weight:700;letter-spacing:2px;color:var(--ink);margin-bottom:5px;display:flex;align-items:center;gap:9px;}
+.geo-dot{width:8px;height:8px;border-radius:50%;background:var(--red);flex-shrink:0;}
+.geo-sub{font-family:'Noto Sans SC',sans-serif;font-size:10px;letter-spacing:2px;color:var(--gold);margin-bottom:9px;padding-left:17px;}
+.geo-desc{font-family:'Noto Sans SC',sans-serif;font-size:12px;line-height:2;color:var(--ink3);padding-left:17px;}
+/* TIMELINE */
+.history-sec{padding:92px 80px;background:var(--paper2);}
+.timeline{display:flex;flex-direction:column;position:relative;}
+.timeline::before{content:'';position:absolute;left:88px;top:0;bottom:0;width:1px;background:linear-gradient(to bottom,var(--red),rgba(139,26,26,.08));}
+.tl-item{display:grid;grid-template-columns:88px 1fr;position:relative;}
+.tl-item+.tl-item{margin-top:4px;}
+.tl-year{padding:26px 22px 26px 0;text-align:right;font-size:14px;font-weight:700;color:var(--red);letter-spacing:1px;line-height:1.3;}
+.tl-dot{position:absolute;left:82px;top:32px;width:13px;height:13px;border-radius:50%;background:var(--red);border:2px solid var(--paper2);z-index:1;}
+.tl-body{padding:18px 0 18px 30px;}
+.tl-title{font-size:15px;font-weight:700;letter-spacing:2px;color:var(--ink);margin-bottom:6px;}
+.tl-desc{font-family:'Noto Sans SC',sans-serif;font-size:13px;line-height:2;color:var(--ink3);}
+/* STATUS */
+.status-sec{padding:92px 80px;background:var(--ink);position:relative;overflow:hidden;}
+.status-sec::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 45% 55% at 78% 50%,rgba(139,26,26,.12) 0%,transparent 68%);}
+.status-sec .slabel{color:var(--gold);}
+.status-sec .stitle{color:var(--paper);}
+.status-sec .sdiv{background:linear-gradient(to right,var(--gold),transparent);}
+.stat-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin-bottom:48px;position:relative;z-index:1;}
+.stat-card{background:rgba(247,242,232,.04);border:1px solid rgba(201,151,58,.1);padding:30px 22px;transition:background .3s;}
+.stat-card:hover{background:rgba(247,242,232,.07);}
+.stat-icon{font-size:24px;margin-bottom:16px;display:block;}
+.stat-num{font-size:38px;font-weight:700;color:var(--goldl);line-height:1;margin-bottom:5px;}
+.stat-unit{font-size:13px;color:var(--gold);}
+.stat-lbl{font-family:'Noto Sans SC',sans-serif;font-size:10px;letter-spacing:2px;color:rgba(247,242,232,.4);margin-top:5px;}
+.stat-note{font-family:'Noto Sans SC',sans-serif;font-size:11px;line-height:1.9;color:rgba(247,242,232,.32);margin-top:9px;border-top:1px solid rgba(255,255,255,.05);padding-top:9px;}
+.status-cols{display:grid;grid-template-columns:1fr 1fr;gap:18px;position:relative;z-index:1;}
+.status-col{padding:24px 26px;border:1px solid rgba(201,151,58,.12);}
+.scol-title{font-size:12px;font-weight:600;letter-spacing:3px;color:var(--gold);margin-bottom:13px;display:flex;align-items:center;gap:8px;}
+.scol-title::before{content:'';width:16px;height:1px;background:var(--gold);}
+.scol-list{list-style:none;display:flex;flex-direction:column;gap:8px;}
+.scol-list li{font-family:'Noto Sans SC',sans-serif;font-size:12px;line-height:1.9;color:rgba(247,242,232,.48);padding-left:12px;position:relative;}
+.scol-list li::before{content:'·';position:absolute;left:0;color:var(--red);}
+/* PREVIEW */
+.preview-sec{padding:92px 80px;}
+.preview-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:44px;}
+.preview-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;background:var(--paper3);}
+.pv-card{background:var(--cream);cursor:pointer;overflow:hidden;transition:background .3s;}
+.pv-card:hover{background:#fff;}
+.pv-img{height:155px;background:linear-gradient(135deg,var(--paper2),var(--paper3));display:flex;align-items:center;justify-content:center;font-family:'Ma Shan Zheng',serif;font-size:58px;color:rgba(139,26,26,.12);transition:transform .4s;overflow:hidden;}
+.pv-card:hover .pv-img{transform:scale(1.05);}
+.pv-body{padding:14px 16px 16px;}
+.pv-craft{font-family:'Noto Sans SC',sans-serif;font-size:10px;letter-spacing:2px;color:var(--gold);margin-bottom:5px;}
+.pv-name{font-size:16px;font-weight:700;letter-spacing:3px;color:var(--ink);margin-bottom:3px;}
+.pv-region{font-family:'Noto Sans SC',sans-serif;font-size:11px;color:var(--ink3);}
+.view-all{font-family:'Noto Sans SC',sans-serif;font-size:12px;letter-spacing:3px;color:var(--ink3);background:none;border:none;border-bottom:1px solid var(--ink3);padding-bottom:2px;cursor:pointer;transition:color .2s,border-color .2s;}
+.view-all:hover{color:var(--red);border-color:var(--red);}
+/* QUOTE */
+.quote-bar{padding:64px 80px;background:var(--paper2);text-align:center;position:relative;overflow:hidden;}
+.quote-bar::before{content:'漆';position:absolute;left:-20px;top:-10px;font-family:'Ma Shan Zheng',serif;font-size:220px;color:rgba(139,26,26,.04);line-height:1;pointer-events:none;}
+.quote-bar::after{content:'艺';position:absolute;right:-20px;bottom:-10px;font-family:'Ma Shan Zheng',serif;font-size:220px;color:rgba(139,26,26,.04);line-height:1;pointer-events:none;}
+.quote-text{font-size:18px;line-height:2.4;letter-spacing:4px;color:var(--ink2);font-weight:300;max-width:540px;margin:0 auto 13px;position:relative;z-index:1;}
+.quote-src{font-family:'Noto Sans SC',sans-serif;font-size:11px;letter-spacing:4px;color:var(--gold);position:relative;z-index:1;}
+footer{background:var(--ink);padding:30px 80px;display:flex;align-items:center;justify-content:space-between;}
+.foot-logo{font-family:'Ma Shan Zheng',serif;font-size:18px;color:var(--paper);letter-spacing:5px;opacity:.8;}
+.foot-copy{font-family:'Noto Sans SC',sans-serif;font-size:11px;letter-spacing:2px;color:rgba(247,242,232,.28);}
+/* LIST */
+#list{padding-top:62px;}
+.list-hero{padding:58px 80px 46px;background:var(--ink);position:relative;overflow:hidden;}
+.list-hero::after{content:'匠';position:absolute;right:56px;bottom:-24px;font-family:'Ma Shan Zheng',serif;font-size:190px;color:rgba(247,242,232,.04);pointer-events:none;}
+.list-hero .slabel{color:var(--gold);}
+.list-hero h1{font-size:40px;font-weight:700;letter-spacing:7px;color:var(--paper);margin-bottom:8px;}
+.list-hero p{font-family:'Noto Sans SC',sans-serif;font-size:12px;color:rgba(247,242,232,.38);letter-spacing:2px;}
+.list-filter{padding:16px 80px;background:var(--paper2);border-bottom:1px solid var(--paper3);display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
+.flabel{font-family:'Noto Sans SC',sans-serif;font-size:11px;letter-spacing:2px;color:var(--ink3);margin-right:4px;}
+.fb{padding:5px 13px;border:1px solid var(--paper3);background:transparent;font-family:'Noto Sans SC',sans-serif;font-size:11px;letter-spacing:1px;color:var(--ink3);cursor:pointer;transition:all .2s;}
+.fb:hover,.fb.active{background:var(--red);color:#fff;border-color:var(--red);}
+.list-grid{padding:46px 80px 80px;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:2px;background:var(--paper3);}
+/* LIST CARD */
+.lcard{background:var(--cream);cursor:pointer;overflow:hidden;transition:background .3s;display:flex;flex-direction:column;position:relative;}
+.lcard:hover{background:#fff;}
+.lcard-img{height:190px;background:linear-gradient(135deg,var(--paper2),var(--paper3));display:flex;align-items:center;justify-content:center;font-family:'Ma Shan Zheng',serif;font-size:80px;color:rgba(139,26,26,.1);position:relative;overflow:hidden;transition:transform .4s;flex-shrink:0;}
+.lcard:hover .lcard-img{transform:scale(1.04);}
+.lcard-badge{position:absolute;top:12px;left:12px;padding:3px 9px;font-family:'Noto Sans SC',sans-serif;font-size:9px;letter-spacing:1px;z-index:2;}
+.nat{background:var(--red);color:#fff;}.prov{background:var(--gold);color:var(--ink);}
+.lcard-body{padding:20px 22px 18px;flex:1;}
+.lcard-craft{font-family:'Noto Sans SC',sans-serif;font-size:10px;letter-spacing:3px;color:var(--gold);margin-bottom:5px;}
+.lcard-name{font-size:20px;font-weight:700;letter-spacing:3px;color:var(--ink);margin-bottom:4px;}
+.lcard-region{font-family:'Noto Sans SC',sans-serif;font-size:11px;color:var(--ink3);margin-bottom:11px;}
+.lcard-bio{font-family:'Noto Sans SC',sans-serif;font-size:12px;line-height:2;color:var(--ink2);font-weight:300;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;}
+.lcard-foot{padding:11px 22px;border-top:1px solid var(--paper2);display:flex;justify-content:space-between;align-items:center;flex-shrink:0;}
+.lcard-view{font-family:'Noto Sans SC',sans-serif;font-size:11px;letter-spacing:2px;color:var(--ink3);transition:color .2s;}
+.lcard:hover .lcard-view{color:var(--red);}
+/* DETAIL */
+#detail{padding-top:62px;}
+.det-back{padding:14px 80px;border-bottom:1px solid var(--paper2);font-family:'Noto Sans SC',sans-serif;font-size:12px;letter-spacing:2px;color:var(--ink3);cursor:pointer;background:none;border-top:none;border-left:none;border-right:none;text-align:left;width:100%;transition:color .2s;}
+.det-back:hover{color:var(--red);}
+.det-hero{display:grid;grid-template-columns:380px 1fr;}
+.det-img{min-height:500px;background:linear-gradient(135deg,var(--paper2),var(--paper3));display:flex;align-items:center;justify-content:center;font-family:'Ma Shan Zheng',serif;font-size:130px;color:rgba(139,26,26,.1);position:relative;}
+.det-badge{position:absolute;top:20px;left:20px;padding:5px 13px;font-family:'Noto Sans SC',sans-serif;font-size:10px;letter-spacing:2px;color:#fff;background:var(--red);}
+.det-info{padding:54px 60px;display:flex;flex-direction:column;justify-content:center;}
+.det-craft{font-family:'Noto Sans SC',sans-serif;font-size:11px;letter-spacing:5px;color:var(--gold);margin-bottom:12px;}
+.det-name{font-family:'Ma Shan Zheng',serif;font-size:56px;color:var(--ink);line-height:1;margin-bottom:5px;}
+.det-en{font-family:'Noto Sans SC',sans-serif;font-size:11px;letter-spacing:5px;color:var(--ink3);margin-bottom:30px;text-transform:uppercase;}
+.det-meta{display:flex;gap:30px;flex-wrap:wrap;padding-bottom:26px;border-bottom:1px solid var(--paper2);margin-bottom:26px;}
+.dm-label{font-family:'Noto Sans SC',sans-serif;font-size:10px;letter-spacing:2px;color:var(--ink3);margin-bottom:4px;}
+.dm-val{font-size:13px;font-weight:600;letter-spacing:2px;color:var(--ink);}
+.det-bio{font-family:'Noto Sans SC',sans-serif;font-size:13px;line-height:2.6;color:var(--ink2);font-weight:300;margin-bottom:26px;}
+.det-tags{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:26px;}
+.dtag{padding:4px 11px;border:1px solid var(--paper3);font-family:'Noto Sans SC',sans-serif;font-size:10px;color:var(--ink3);}
+.det-btns{display:flex;gap:12px;flex-wrap:wrap;}
+.btn-book{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;font-family:'Noto Sans SC',sans-serif;font-size:12px;letter-spacing:3px;border:none;cursor:pointer;transition:all .3s;}
+.btn-offline{background:var(--red);color:#fff;}
+.btn-offline:hover{background:var(--red2);}
+.btn-online{background:transparent;color:var(--gold);border:1px solid rgba(201,151,58,.4);}
+.btn-online:hover{border-color:var(--gold);background:rgba(201,151,58,.08);}
+.det-works{padding:54px 80px;border-top:1px solid var(--paper2);}
+.det-works h2{font-size:20px;font-weight:700;letter-spacing:5px;margin-bottom:26px;}
+.works-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--paper3);}
+.work-item{background:var(--cream);overflow:hidden;}
+.work-img{height:148px;background:linear-gradient(135deg,var(--paper2),var(--paper3));display:flex;align-items:center;justify-content:center;font-size:40px;transition:transform .4s;}
+.work-item:hover .work-img{transform:scale(1.04);}
+.work-info{padding:13px 15px;}
+.work-title{font-size:13px;font-weight:600;letter-spacing:2px;margin-bottom:3px;}
+.work-year{font-family:'Noto Sans SC',sans-serif;font-size:11px;color:var(--ink3);}
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;z-index:500;background:rgba(28,18,8,.72);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;}
+.modal-overlay.open{display:flex;}
+.modal{background:var(--cream);width:500px;max-width:92vw;max-height:90vh;overflow-y:auto;position:relative;padding:44px;}
+.modal-close{position:absolute;top:16px;right:18px;background:none;border:none;font-size:20px;color:var(--ink3);cursor:pointer;transition:color .2s;}
+.modal-close:hover{color:var(--red);}
+.modal-type-badge{display:inline-block;padding:3px 12px;font-family:'Noto Sans SC',sans-serif;font-size:10px;letter-spacing:2px;margin-bottom:14px;}
+.offline-badge{background:var(--red);color:#fff;}
+.online-badge{background:var(--gold);color:var(--ink);}
+.modal-title{font-size:20px;font-weight:700;letter-spacing:3px;margin-bottom:4px;}
+.modal-sub{font-family:'Noto Sans SC',sans-serif;font-size:12px;color:var(--ink3);margin-bottom:24px;letter-spacing:1px;}
+.mdiv{width:30px;height:2px;background:var(--red);margin-bottom:24px;}
+.fg{margin-bottom:16px;}
+.fg label{font-family:'Noto Sans SC',sans-serif;font-size:11px;letter-spacing:2px;color:var(--ink3);margin-bottom:5px;display:block;}
+.fi,.fs,.fta{width:100%;padding:9px 13px;border:1px solid var(--paper3);background:#fff;font-family:'Noto Sans SC',sans-serif;font-size:13px;color:var(--ink);outline:none;transition:border-color .2s;}
+.fi:focus,.fs:focus,.fta:focus{border-color:var(--gold);}
+.fta{height:84px;resize:none;}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.fsub{width:100%;padding:12px;font-family:'Noto Sans SC',sans-serif;font-size:12px;letter-spacing:4px;border:none;cursor:pointer;margin-top:6px;transition:background .3s;}
+.fsub-off{background:var(--red);color:#fff;}
+.fsub-off:hover{background:var(--red2);}
+.fsub-on{background:var(--gold);color:var(--ink);}
+.fsub-on:hover{background:#b8862e;}
+.msuccess{display:none;text-align:center;padding:16px 0;}
+.msuccess-icon{font-size:44px;margin-bottom:14px;}
+.msuccess-title{font-size:18px;font-weight:700;letter-spacing:3px;margin-bottom:8px;}
+.msuccess-desc{font-family:'Noto Sans SC',sans-serif;font-size:13px;line-height:2.2;color:var(--ink3);}
 </style>
 </head>
 <body>
 
-<!-- NAVIGATION -->
 <nav>
-  <a class="nav-logo" onclick="showPage('home')" style="cursor:pointer">
-    <div class="nav-logo-seal">守</div>
-    <span class="nav-logo-cn">守艺人</span>
-  </a>
+  <div class="nav-brand" onclick="showPage('home')">
+    <div class="nav-seal">守</div>
+    <div><div class="nav-name">守艺人</div><div class="nav-sub">福州漆艺传承平台</div></div>
+  </div>
   <ul class="nav-links">
-    <li><a onclick="showPage('home')" style="cursor:pointer">首页</a></li>
-    <li><a onclick="showPage('list')" style="cursor:pointer">手艺人</a></li>
-    <li><a href="#">非遗地图</a></li>
-    <li><a href="#">关于我们</a></li>
+    <li><a onclick="showPage('home')">首页</a></li>
+    <li><a onclick="goSec('origin')">漆艺起源</a></li>
+    <li><a onclick="goSec('history')">发展历程</a></li>
+    <li><a onclick="goSec('status')">发展现状</a></li>
+    <li><a onclick="showPage('list')">手艺人</a></li>
   </ul>
 </nav>
 
-<!-- ══════════════ HOME ══════════════ -->
+<!-- HOME -->
 <div id="home" class="page active">
-
   <section class="hero">
-    <div class="hero-bg">
-      <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
-        <ellipse cx="900" cy="400" rx="500" ry="320" fill="rgba(26,18,8,0.06)" />
-        <ellipse cx="850" cy="380" rx="360" ry="240" fill="rgba(26,18,8,0.05)" />
-        <ellipse cx="920" cy="420" rx="200" ry="140" fill="rgba(26,18,8,0.04)" />
-        <line x1="0" y1="200" x2="1200" y2="200" stroke="rgba(154,125,58,0.08)" stroke-width="1"/>
-        <line x1="0" y1="600" x2="1200" y2="600" stroke="rgba(154,125,58,0.08)" stroke-width="1"/>
-      </svg>
-    </div>
-
-    <div class="hero-lines">
-      <div class="hero-line"></div>
-      <div class="hero-line" style="height:40vh; margin-top:80px"></div>
-      <div class="hero-line" style="height:50vh; margin-top:20px"></div>
-    </div>
-
-    <div class="hero-seal">
-      <div class="hero-seal-text">守<br>艺</div>
-    </div>
-
+    <div class="hero-bg"></div>
+    <div class="hero-bigchar">漆</div>
     <div class="hero-content">
-      <div class="hero-eyebrow fade-up">非物质文化遗产传承平台</div>
-      <h1 class="hero-title fade-up delay-1">守艺人</h1>
-      <div class="hero-subtitle-en fade-up delay-2">Shou Yi Ren · Intangible Cultural Heritage</div>
-      <p class="hero-desc fade-up delay-3">
-        连接非遗传承人与每一位热爱传统文化的人，<br>
-        让千年技艺在数字时代焕发新生。
-      </p>
-      <button class="hero-cta fade-up delay-4" onclick="showPage('list')">
-        <span>探寻手艺人</span>
-        <span class="arrow">→</span>
-      </button>
+      <div class="hero-tag"><div class="htag-line"></div><div class="htag-text">福州脱胎漆器 · 国家级非物质文化遗产</div></div>
+      <h1 class="hero-title">千年<em>漆</em>艺<br>守艺传承</h1>
+      <div class="hero-en">Fuzhou Lacquerware Heritage Platform</div>
+      <p class="hero-desc">福州脱胎漆器，以大漆为魂，以布胎脱塑，<br>轻若鸿毛、质如铁石，历两百年而光彩依旧。<br>我们连接传承人与时代，让漆艺重焕生机。</p>
+      <div class="hero-btns">
+        <button class="btn-p" onclick="showPage('list')">认识手艺人 →</button>
+        <button class="btn-o" onclick="goSec('origin')">了解漆艺</button>
+      </div>
     </div>
-
     <div class="hero-stats">
-      <div class="stat">
-        <div class="stat-number">50+</div>
-        <div class="stat-label">入驻传承人</div>
+      <div><div class="hstat-num">200+</div><div class="hstat-label">年福州漆艺史</div></div>
+      <div><div class="hstat-num">5</div><div class="hstat-label">入驻传承人</div></div>
+      <div><div class="hstat-num">3</div><div class="hstat-label">核心工艺流派</div></div>
+    </div>
+  </section>
+
+  <section class="sec" id="origin">
+    <div class="slabel">Origin · 起源</div>
+    <div class="stitle">福州漆艺的<span>起源</span>与地域特征</div>
+    <div class="sdiv"></div>
+    <div class="origin-grid">
+      <div class="origin-text">
+        <p>福州漆艺以"脱胎漆器"为代表，是中国漆艺体系中独树一帜的地域流派。其核心工艺"脱胎"由清代乾隆年间福州艺人沈绍安所创制，以夏布或绸缎在泥塑或木胎上逐层裱糊，待大漆固化后脱去内胎，得到质轻而坚的漆胎，再经髹漆、彩绘、镶嵌等工序完成成品。</p>
+        <p>福州地处闽江流域，气候温润、年均湿度75%以上，天然利于大漆的阴干固化；闽北山区盛产漆树，为福州漆艺提供了稳定的原料供应。得天独厚的地理条件，奠定了福州成为中国南方漆艺重镇的基础。</p>
+        <p>福州漆器以"轻若鸿毛、亮如镜面、硬似铁石、声如铜钟"著称，与北京景泰蓝、江西景德镇瓷器并称"中国传统工艺三宝"，是福州最具代表性的地域文化名片，亦是带动当地就业与产业发展的重要非遗资源。</p>
+        <div class="origin-quote">「质轻而坚，色泽光亮，经久不变，摔而不碎。」<br>——清代文人对福州脱胎漆器的记述</div>
       </div>
-      <div class="stat">
-        <div class="stat-number">18</div>
-        <div class="stat-label">非遗类别</div>
-      </div>
-      <div class="stat">
-        <div class="stat-number">9</div>
-        <div class="stat-label">覆盖省份</div>
+      <div>
+        <div class="geo-card">
+          <div class="geo-title"><div class="geo-dot"></div>地域特征 · 气候与物产</div>
+          <div class="geo-sub">福建省福州市 · 闽江下游</div>
+          <div class="geo-desc">亚热带海洋性季风气候，年均湿度75%以上，是大漆固化的理想环境。闽北山区盛产漆树，生漆质量上乘，为福州漆艺提供了稳定的原料供应链。</div>
+        </div>
+        <div class="geo-card">
+          <div class="geo-title"><div class="geo-dot"></div>核心工艺 · 三大流派</div>
+          <div class="geo-sub">彩绘 · 雕填 · 螺钿镶嵌</div>
+          <div class="geo-desc">彩绘以笔代刀绘于漆面；雕填以刀刻纹后填色漆或贴金箔；螺钿镶嵌将贝壳切割嵌入漆面，虹彩流转。三种工艺风格各异，共同构成完整体系。</div>
+        </div>
+        <div class="geo-card">
+          <div class="geo-title"><div class="geo-dot"></div>经济带动 · 地域价值</div>
+          <div class="geo-sub">非遗保护 + 产业振兴</div>
+          <div class="geo-desc">福州漆艺年产值约12亿元，从业人员逾5000人，带动原料采购、旅游体验、文创设计等上下游产业，是"非遗+经济"融合发展的核心样本。</div>
+        </div>
       </div>
     </div>
   </section>
 
-  <div class="about-strip">
-    <div class="about-item">
-      <div class="about-item-icon">◈</div>
-      <h3>传承人认证</h3>
-      <p>严格核验国家级、省级传承人资质，确保每位手艺人身份真实可信</p>
-    </div>
-    <div class="about-strip-divider"></div>
-    <div class="about-item">
-      <div class="about-item-icon">◎</div>
-      <h3>C2M 直连交易</h3>
-      <p>消费者直接对接传承人，去除中间商，让每件作品有名字、有故事</p>
-    </div>
-    <div class="about-strip-divider"></div>
-    <div class="about-item">
-      <div class="about-item-icon">◇</div>
-      <h3>非遗数字档案</h3>
-      <p>以图文与影像记录每项技艺的历史渊源、工艺流程与传承脉络</p>
-    </div>
-  </div>
-
-  <section class="featured">
-    <div class="section-header">
-      <div class="section-title-group">
-        <div class="section-eyebrow">Featured Artisans</div>
-        <div class="section-title">精选<span>手艺人</span></div>
-      </div>
-      <button class="section-more" onclick="showPage('list')">查看全部 →</button>
-    </div>
-
-    <div class="craftsmen-grid">
-      <div class="craftsman-card" onclick="showDetail(0)">
-        <div class="card-image-wrap">
-          <div class="card-img-placeholder" data-char="银"></div>
-          <div class="card-tag">国家级传承人</div>
-        </div>
-        <div class="card-body">
-          <div class="card-craft">苗族银饰锻造技艺</div>
-          <div class="card-name">吴仕忠</div>
-          <div class="card-region">📍 贵州省雷山县</div>
-          <div class="card-desc">从事苗族银饰锻造逾四十年，擅长传统錾刻与累丝工艺。其作品曾赴法国、日本等地巡展，被多家博物馆永久收藏。现致力于将古法银饰与现代审美融合，吸引年轻一代重新认识苗银之美。</div>
-        </div>
-        <div class="card-arrow">→</div>
-      </div>
-
-      <div class="craftsman-card" onclick="showDetail(1)">
-        <div class="card-image-wrap">
-          <div class="card-img-placeholder" data-char="瓷"></div>
-          <div class="card-tag">省级传承人</div>
-        </div>
-        <div class="card-body">
-          <div class="card-craft">景德镇手工制瓷技艺</div>
-          <div class="card-name">陈云峰</div>
-          <div class="card-region">📍 江西省景德镇市</div>
-          <div class="card-desc">第四代制瓷世家传人，专攻青花与粉彩，以釉色层次深邃著称。</div>
-        </div>
-        <div class="card-arrow">→</div>
-      </div>
-
-      <div class="craftsman-card" onclick="showDetail(2)">
-        <div class="card-image-wrap">
-          <div class="card-img-placeholder" data-char="绣"></div>
-          <div class="card-tag">国家级传承人</div>
-        </div>
-        <div class="card-body">
-          <div class="card-craft">苏绣技艺</div>
-          <div class="card-name">林秀芬</div>
-          <div class="card-region">📍 江苏省苏州市</div>
-          <div class="card-desc">深耕苏绣四十余年，绣工细腻，以双面绣见长，作品针脚如发丝般精准。</div>
-        </div>
-        <div class="card-arrow">→</div>
-      </div>
-
-      <div class="craftsman-card" onclick="showDetail(3)">
-        <div class="card-image-wrap">
-          <div class="card-img-placeholder" data-char="漆"></div>
-        </div>
-        <div class="card-body">
-          <div class="card-craft">福州脱胎漆器技艺</div>
-          <div class="card-name">方德明</div>
-          <div class="card-region">📍 福建省福州市</div>
-          <div class="card-desc">专注脱胎漆器三十年，擅长彩绘与镶嵌工艺，融入现代设计语言。</div>
-        </div>
-        <div class="card-arrow">→</div>
-      </div>
-
-      <div class="craftsman-card" onclick="showDetail(4)">
-        <div class="card-image-wrap">
-          <div class="card-img-placeholder" data-char="纸"></div>
-        </div>
-        <div class="card-body">
-          <div class="card-craft">宣纸制作技艺</div>
-          <div class="card-name">曹天明</div>
-          <div class="card-region">📍 安徽省泾县</div>
-          <div class="card-desc">宣纸世家第五代传人，坚守古法檀皮造纸，所制宣纸韧而受墨。</div>
-        </div>
-        <div class="card-arrow">→</div>
-      </div>
+  <section class="history-sec" id="history">
+    <div class="slabel">History · 发展历程</div>
+    <div class="stitle">福州漆艺<span>两百年</span>发展史</div>
+    <div class="sdiv"></div>
+    <div class="timeline">
+      <div class="tl-item"><div class="tl-year">1797年</div><div class="tl-dot"></div><div class="tl-body"><div class="tl-title">沈绍安创制脱胎技艺</div><div class="tl-desc">福州艺人沈绍安受古庙夹纻工艺启发，研创脱胎漆器工艺，在自家漆铺正式投产，福州脱胎漆器由此诞生。</div></div></div>
+      <div class="tl-item"><div class="tl-year">19世纪中叶</div><div class="tl-dot"></div><div class="tl-body"><div class="tl-title">随口岸开放走向世界</div><div class="tl-desc">福州辟为通商口岸后，脱胎漆器经马尾港大量出口。1899年巴黎世博会荣获金奖，引发国际轰动，成为中国工艺走向世界的早期代表。</div></div></div>
+      <div class="tl-item"><div class="tl-year">1953年</div><div class="tl-dot"></div><div class="tl-body"><div class="tl-title">国营福州脱胎漆器厂成立</div><div class="tl-desc">政府组织民间匠人成立国营工厂，鼎盛时期员工逾千人，产品远销50余国，成为福州对外贸易的重要出口品类。</div></div></div>
+      <div class="tl-item"><div class="tl-year">1995年</div><div class="tl-dot"></div><div class="tl-body"><div class="tl-title">市场转型阵痛与传承危机</div><div class="tl-desc">国营漆器厂先后改制或关闭，老艺人流散，传承断代风险显现，核心技艺濒临失传，引发文化保护界广泛关注。</div></div></div>
+      <div class="tl-item"><div class="tl-year">2006年</div><div class="tl-dot"></div><div class="tl-body"><div class="tl-title">列入国家级非物质文化遗产</div><div class="tl-desc">福州脱胎漆器髹饰技艺列入第一批国家级非遗代表性项目名录，政府保护力度显著加强，专项扶持资金陆续落地。</div></div></div>
+      <div class="tl-item"><div class="tl-year">2015年至今</div><div class="tl-dot"></div><div class="tl-body"><div class="tl-title">数字化赋能与新消费崛起</div><div class="tl-desc">国潮文化兴起推动福州漆艺重回大众视野。传承人开设工作室、开发文创产品，年轻设计师与传承人跨界合作，催生"新漆艺"消费市场，产业逐步回暖。</div></div></div>
     </div>
   </section>
 
-  <div class="quote-section">
-    <div class="quote-text">技艺是时间雕刻的语言，传承是文明延续的呼吸。</div>
-    <div class="quote-source">守艺人 · 非遗传承平台</div>
-  </div>
+  <section class="status-sec" id="status">
+    <div class="slabel">Status · 现状</div>
+    <div class="stitle">福州漆艺<span style="color:var(--goldl)">发展现状</span></div>
+    <div class="sdiv"></div>
+    <div class="stat-cards">
+      <div class="stat-card"><span class="stat-icon">🏛️</span><div><span class="stat-num">1</span><span class="stat-unit"> 项</span></div><div class="stat-lbl">国家级非遗项目</div><div class="stat-note">福州脱胎漆器髹饰技艺，2006年列入第一批国家级非遗代表性项目名录</div></div>
+      <div class="stat-card"><span class="stat-icon">👤</span><div><span class="stat-num">8</span><span class="stat-unit"> 位</span></div><div class="stat-lbl">国家级代表性传承人</div><div class="stat-note">现有国家级代表性传承人8位，平均年龄62岁，老龄化趋势明显，传承形势严峻</div></div>
+      <div class="stat-card"><span class="stat-icon">💰</span><div><span class="stat-num">12</span><span class="stat-unit"> 亿元</span></div><div class="stat-lbl">福州年产值</div><div class="stat-note">福州漆艺相关产业年产值约12亿元，从业人员逾5000人，是重要地方特色产业</div></div>
+      <div class="stat-card"><span class="stat-icon">📈</span><div><span class="stat-num">31</span><span class="stat-unit"> %</span></div><div class="stat-lbl">线上销售渗透率</div><div class="stat-note">2024年漆艺产品线上渗透率达31%，较2020年提升近20个百分点，电商赋能成效显著</div></div>
+    </div>
+    <div class="status-cols">
+      <div class="status-col"><div class="scol-title">当前困境</div><ul class="scol-list"><li>传承人老龄化，年轻学徒严重不足，核心技艺面临断代</li><li>学艺周期长达5-10年，经济回报慢，劝退有意传承者</li><li>仿制品充斥市场，正品难以甄别，压低整体价格水位</li><li>传承人个体分散，缺乏统一展销平台，知名度提升困难</li></ul></div>
+      <div class="status-col"><div class="scol-title">发展机遇</div><ul class="scol-list"><li>国家持续加大非遗保护投入，专项补贴与政策扶持落地加速</li><li>国潮消费热潮兴起，年轻群体对传统漆器认同感显著增强</li><li>漆艺与现代家居、文创设计跨界融合，开拓更大商业空间</li><li>数字化工具降低内容门槛，传承人个人IP可规模化打造</li></ul></div>
+    </div>
+  </section>
 
-  <footer>
-    <div class="footer-logo">守艺人</div>
-    <div class="footer-copy">© 2025 守艺人团队 · 互联网 + 非遗传承计划</div>
-  </footer>
+  <section class="preview-sec">
+    <div class="preview-header">
+      <div><div class="slabel">Artisans · 传承人</div><div class="stitle">入驻<span>手艺人</span></div><div class="sdiv" style="margin-bottom:0"></div></div>
+      <button class="view-all" onclick="showPage('list')">查看全部手艺人 →</button>
+    </div>
+    <div class="preview-grid" id="previewGrid"></div>
+  </section>
+
+  <div class="quote-bar">
+    <div class="quote-text">漆，乃自然之血；器，乃时间之形。<br>每一件漆器，都是与岁月的一场对话。</div>
+    <div class="quote-src">守艺人 · 福州漆艺传承平台</div>
+  </div>
+  <footer><div class="foot-logo">守艺人</div><div class="foot-copy">© 2025 守艺人团队 · 互联网 + 非遗传承计划</div></footer>
 </div>
 
-<!-- ══════════════ LIST ══════════════ -->
+<!-- LIST -->
 <div id="list" class="page">
   <div class="list-hero">
-    <div class="section-eyebrow" style="margin-bottom:10px">All Artisans</div>
-    <h1>手艺人名录</h1>
-    <p>收录经认证的非遗传承人，守护每一门濒危技艺</p>
-    <div class="list-hero-bg-char">匠</div>
+    <div class="slabel">All Artisans</div>
+    <h1>福州漆艺传承人名录</h1>
+    <p>收录经认证的福州脱胎漆器传承人，守护每一门濒危技艺</p>
   </div>
-
-  <div class="filter-bar">
-    <span class="filter-label">筛选：</span>
-    <button class="filter-btn active">全部</button>
-    <button class="filter-btn">国家级</button>
-    <button class="filter-btn">省级</button>
-    <button class="filter-btn">金属工艺</button>
-    <button class="filter-btn">织绣工艺</button>
-    <button class="filter-btn">陶瓷工艺</button>
-    <button class="filter-btn">纸艺漆艺</button>
+  <div class="list-filter">
+    <span class="flabel">筛选：</span>
+    <button class="fb active" onclick="filterList('all',this)">全部</button>
+    <button class="fb" onclick="filterList('国家级',this)">国家级</button>
+    <button class="fb" onclick="filterList('省级',this)">省级</button>
+    <button class="fb" onclick="filterList('彩绘',this)">彩绘</button>
+    <button class="fb" onclick="filterList('螺钿',this)">螺钿</button>
+    <button class="fb" onclick="filterList('雕填',this)">雕填</button>
+    <button class="fb" onclick="filterList('变涂',this)">变涂</button>
   </div>
-
   <div class="list-grid" id="listGrid"></div>
-
-  <footer>
-    <div class="footer-logo">守艺人</div>
-    <div class="footer-copy">© 2025 守艺人团队 · 互联网 + 非遗传承计划</div>
-  </footer>
+  <footer><div class="foot-logo">守艺人</div><div class="foot-copy">© 2025 守艺人团队 · 互联网 + 非遗传承计划</div></footer>
 </div>
 
-<!-- ══════════════ DETAIL ══════════════ -->
+<!-- DETAIL -->
 <div id="detail" class="page">
-  <button class="detail-back" onclick="showPage('list')">← 返回手艺人名录</button>
-
-  <div class="detail-hero">
-    <div class="detail-img-col" id="detailImgCol">
-      <div class="card-img-placeholder" id="detailImg" data-char=""></div>
-      <div class="detail-level-tag" id="detailLevel"></div>
-    </div>
-    <div class="detail-info-col">
-      <div class="detail-craft" id="detailCraft"></div>
-      <div class="detail-name" id="detailName"></div>
-      <div class="detail-name-en" id="detailNameEn"></div>
-      <div class="detail-meta">
-        <div class="detail-meta-item">
-          <div class="meta-label">所在地区</div>
-          <div class="meta-value" id="detailRegion"></div>
-        </div>
-        <div class="detail-meta-item">
-          <div class="meta-label">从业年限</div>
-          <div class="meta-value" id="detailYears"></div>
-        </div>
-        <div class="detail-meta-item">
-          <div class="meta-label">认证级别</div>
-          <div class="meta-value" id="detailLevelText"></div>
-        </div>
+  <button class="det-back" onclick="showPage('list')">← 返回手艺人名录</button>
+  <div class="det-hero">
+    <div class="det-img" id="dImg"><div class="det-badge" id="dBadge"></div></div>
+    <div class="det-info">
+      <div class="det-craft" id="dCraft"></div>
+      <div class="det-name" id="dName"></div>
+      <div class="det-en" id="dEn"></div>
+      <div class="det-meta">
+        <div><div class="dm-label">出生地</div><div class="dm-val" id="dBorn"></div></div>
+        <div><div class="dm-label">年龄</div><div class="dm-val" id="dAge"></div></div>
+        <div><div class="dm-label">从业年限</div><div class="dm-val" id="dYears"></div></div>
+        <div><div class="dm-label">认证级别</div><div class="dm-val" id="dLevel"></div></div>
       </div>
-      <div class="detail-bio" id="detailBio"></div>
-      <div class="detail-tags" id="detailTags"></div>
-      <button class="detail-contact">联系传承人 →</button>
-      <div class="detail-seal"><span>守<br>艺</span></div>
+      <div class="det-bio" id="dBio"></div>
+      <div class="det-tags" id="dTags"></div>
+      <div class="det-btns">
+        <button class="btn-book btn-offline" id="btnOff">📅 预约线下学习</button>
+        <button class="btn-book btn-online" id="btnOn">💬 预约线上交流</button>
+      </div>
     </div>
   </div>
+  <div class="det-works"><h2>代表作品</h2><div class="works-grid" id="dWorks"></div></div>
+  <footer><div class="foot-logo">守艺人</div><div class="foot-copy">© 2025 守艺人团队 · 互联网 + 非遗传承计划</div></footer>
+</div>
 
-  <div class="detail-works">
-    <h2>代表作品</h2>
-    <div class="works-grid" id="worksGrid"></div>
+<!-- MODAL -->
+<div class="modal-overlay" id="overlay" onclick="closeOut(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="mForm">
+      <div class="modal-type-badge" id="mBadge"></div>
+      <div class="modal-title" id="mTitle"></div>
+      <div class="modal-sub" id="mSub"></div>
+      <div class="mdiv"></div>
+      <div class="fg"><label>您的姓名 *</label><input class="fi" type="text" placeholder="请输入姓名"></div>
+      <div class="frow">
+        <div class="fg"><label>联系电话 *</label><input class="fi" type="tel" placeholder="请输入手机号"></div>
+        <div class="fg"><label id="dLabel">期望日期 *</label><input class="fi" type="date" id="dInput"></div>
+      </div>
+      <div class="fg"><label>期望时段</label><select class="fs"><option>上午（9:00 - 12:00）</option><option>下午（14:00 - 17:00）</option><option>全天（需提前确认）</option></select></div>
+      <div class="fg"><label>留言 / 学习意向</label><textarea class="fta" id="mMsg" placeholder="请简述您的学习目的或希望交流的内容…"></textarea></div>
+      <button class="fsub" id="mSubmit" onclick="submitForm()">确认提交预约</button>
+    </div>
+    <div class="msuccess" id="mSuccess">
+      <div class="msuccess-icon">✅</div>
+      <div class="msuccess-title">预约成功！</div>
+      <div class="msuccess-desc" id="mSuccessDesc"></div>
+    </div>
   </div>
-
-  <footer>
-    <div class="footer-logo">守艺人</div>
-    <div class="footer-copy">© 2025 守艺人团队 · 互联网 + 非遗传承计划</div>
-  </footer>
 </div>
 
 <script>
-const craftsmen = [
-  {
-    id: 0,
-    name: '吴仕忠',
-    nameEn: 'Wu Shizhong',
-    craft: '苗族银饰锻造技艺',
-    region: '贵州省雷山县',
-    years: '40+ 年',
-    level: '国家级传承人',
-    levelShort: '国家级',
-    char: '银',
-    tags: ['银饰锻造', '錾刻工艺', '累丝工艺', '苗族文化', '非遗精品'],
-    bio: '吴仕忠，1962年生于贵州雷山，苗族银饰锻造技艺国家级代表性传承人。自幼随父习艺，从事苗族银饰锻造逾四十年，深谙传统錾刻与累丝工艺精髓。其作品造型古朴，纹样繁复而不失章法，曾赴法国、日本、德国等地巡展，被中国国家博物馆、贵州省博物馆等机构永久收藏。近年致力于将古法银饰与现代审美融合，创作出一批既具传统神韵又贴近当代生活的银饰精品，吸引大量年轻消费者重新认识苗银之美。',
-    works: [
-      { title: '苗银头冠·凤鸟纹', year: '2019', emoji: '👑' },
-      { title: '累丝银蝶胸针', year: '2021', emoji: '🦋' },
-      { title: '錾刻龙纹手镯', year: '2022', emoji: '⚪' },
-    ]
-  },
-  {
-    id: 1,
-    name: '陈云峰',
-    nameEn: 'Chen Yunfeng',
-    craft: '景德镇手工制瓷技艺',
-    region: '江西省景德镇市',
-    years: '35 年',
-    level: '省级传承人',
-    levelShort: '省级',
-    char: '瓷',
-    tags: ['青花瓷', '粉彩', '釉下彩', '景德镇', '手工制瓷'],
-    bio: '陈云峰，1968年生于景德镇制瓷世家，为第四代传人。自幼浸淫于陶瓷艺术之中，专攻青花与粉彩，以釉色层次深邃、画工细腻著称。作品曾获中国工艺美术金奖，多次参与国家级文化外交礼品制作。秉持"每一件器物都应有灵魂"的理念，坚持全程手工，拒绝模具批量生产。',
-    works: [
-      { title: '青花山水梅瓶', year: '2020', emoji: '🏺' },
-      { title: '粉彩百花图碗', year: '2021', emoji: '🌸' },
-      { title: '釉下五彩花鸟盘', year: '2023', emoji: '🎨' },
-    ]
-  },
-  {
-    id: 2,
-    name: '林秀芬',
-    nameEn: 'Lin Xiufen',
-    craft: '苏绣技艺',
-    region: '江苏省苏州市',
-    years: '42 年',
-    level: '国家级传承人',
-    levelShort: '国家级',
-    char: '绣',
-    tags: ['苏绣', '双面绣', '刺绣', '丝线工艺', '江南文化'],
-    bio: '林秀芬，1960年生于苏州，苏绣技艺国家级代表性传承人。深耕苏绣四十余年，精于双面绣与乱针绣，所绣人物栩栩如生，山水意境悠远。曾为多位国家领导人出访制作外交礼品刺绣，其作品《姑苏繁华图》耗时三年完成，现藏于中国丝绸博物馆。',
-    works: [
-      { title: '双面绣·金鱼戏莲', year: '2018', emoji: '🐠' },
-      { title: '乱针绣·江南烟雨', year: '2020', emoji: '🌿' },
-      { title: '人物绣·仕女图', year: '2022', emoji: '🧵' },
-    ]
-  },
-  {
-    id: 3,
-    name: '方德明',
-    nameEn: 'Fang Deming',
-    craft: '福州脱胎漆器技艺',
-    region: '福建省福州市',
-    years: '30 年',
-    level: '省级传承人',
-    levelShort: '省级',
-    char: '漆',
-    tags: ['漆器', '脱胎工艺', '彩绘', '镶嵌', '福州工艺'],
-    bio: '方德明，1972年生于福州，省级非遗传承人。专注脱胎漆器制作三十年，擅长彩绘与螺钿镶嵌工艺，作品融入现代设计语言，既保留传统漆艺的温润质感，又具备当代审美的简洁线条。其工作室每年接待来自全国各地的工艺爱好者学习体验。',
-    works: [
-      { title: '螺钿镶嵌圆盘', year: '2019', emoji: '🔵' },
-      { title: '彩绘山水茶盒', year: '2021', emoji: '📦' },
-      { title: '脱胎仿古梅瓶', year: '2023', emoji: '🏺' },
-    ]
-  },
-  {
-    id: 4,
-    name: '曹天明',
-    nameEn: 'Cao Tianming',
-    craft: '宣纸制作技艺',
-    region: '安徽省泾县',
-    years: '38 年',
-    level: '国家级传承人',
-    levelShort: '国家级',
-    char: '纸',
-    tags: ['宣纸', '手工造纸', '檀皮纸', '文房四宝', '非遗工艺'],
-    bio: '曹天明，1965年生于安徽泾县，宣纸制作技艺国家级代表性传承人，家族制纸史逾百年。坚守古法檀皮造纸，全程不用化学漂白，所制宣纸韧而受墨、久不变色，深受书画名家青睐。齐白石、李可染等大师均曾指定使用其家族所制宣纸。',
-    works: [
-      { title: '四尺单宣（净皮）', year: '常年', emoji: '📜' },
-      { title: '六尺夹宣', year: '常年', emoji: '📄' },
-      { title: '特制煮锤宣', year: '2022', emoji: '✍️' },
-    ]
-  }
+const data=[
+  {id:0,name:'陈昌源',nameEn:'Chen Changyuan',craft:'福州脱胎漆器（彩绘）',region:'福建省福州市鼓楼区',born:'福建福州',age:'67岁',years:'45年',level:'国家级传承人',ls:'国家级',char:'彩',tags:['脱胎漆器','彩绘','螺钿镶嵌','国家级非遗','福州漆艺'],bio:'陈昌源，1958年生于福州鼓楼漆艺世家，国家级非物质文化遗产（福州脱胎漆器髹饰技艺）代表性传承人。自幼随祖父习艺，深谙脱胎制胎、大漆髹涂与彩绘全流程。其作品以彩绘山水与螺钿镶嵌见长，色彩富丽、漆面莹润，被中国国家博物馆及多家国际博物馆永久收藏。近年致力于将传统福州漆艺融入现代家居，推动漆艺走进年轻消费者群体。',works:[{t:'脱胎螺钿山水屏风',y:'2018',e:'🏔️'},{t:'彩绘荷塘月色茶盘',y:'2020',e:'🌸'},{t:'百宝嵌花鸟圆盒',y:'2022',e:'🌺'}]},
+  {id:1,name:'林美珍',nameEn:'Lin Meizhen',craft:'福州脱胎漆器（晕金彩绘）',region:'福建省福州市闽侯县',born:'福建闽侯',age:'54岁',years:'30年',level:'省级传承人',ls:'省级',char:'晕',tags:['彩绘漆艺','晕金技法','脱胎工艺','女性传承人','现代漆艺'],bio:'林美珍，1971年生于闽侯，省级非物质文化遗产传承人。福建工艺美术学院漆艺专业毕业，师从陈昌源深造脱胎工艺。擅长彩绘与晕金技法，所作器物色彩层次细腻，以女性视角赋予传统漆艺更多柔美气息。在福州设有漆艺体验工作室，每年接待学员逾两百人，是漆艺普及推广的积极践行者。',works:[{t:'晕金彩绘茶具套装',y:'2019',e:'🍵'},{t:'脱胎首饰盒·牡丹',y:'2021',e:'💐'},{t:'彩绘挂屏·春江',y:'2023',e:'🌊'}]},
+  {id:2,name:'郑宏图',nameEn:'Zheng Hongtu',craft:'福州脱胎漆器（雕填戗金）',region:'福建省福州市仓山区',born:'福建福州仓山',age:'58岁',years:'36年',level:'国家级传承人',ls:'国家级',char:'雕',tags:['雕填漆器','戗金工艺','大漆髹饰','国家级非遗','福州非遗'],bio:'郑宏图，1967年生于福州仓山，国家级非物质文化遗产（福州脱胎漆器髹饰技艺）代表性传承人。专攻雕填与戗金工艺三十余年，以刀代笔刻划细密纹样，填色漆或贴金箔，层次丰富、光华内敛。代表作《闽江百里图》雕填长卷耗时四年，现为福建省博物院院藏精品。长期担任福州漆艺学校授课教师，培养学生逾三百名。',works:[{t:'戗金雕填·闽江百里图',y:'2017',e:'🌊'},{t:'雕填描金·牡丹圆盘',y:'2020',e:'🌹'},{t:'填彩·福州三坊七巷',y:'2023',e:'🏘️'}]},
+  {id:3,name:'吴晓燕',nameEn:'Wu Xiaoyan',craft:'福州脱胎漆器（变涂文创）',region:'福建省福州市马尾区',born:'福建福州马尾',age:'39岁',years:'14年',level:'省级传承人',ls:'省级',char:'变',tags:['变涂技法','当代漆艺','青年传承人','漆艺文创','非遗创新'],bio:'吴晓燕，1986年生于福州马尾，福州大学工艺美术学院漆艺方向硕士。师从郑宏图习艺，专注变涂技法研究与创新。变涂以蛋壳、砂粒、金属粉混入漆液制造肌理效果，吴晓燕将其与现代平面设计语言结合，开发出一系列漆艺文创产品，在年轻消费者中广受好评。现为福州文创产业协会理事。',works:[{t:'变涂·星海系列挂件',y:'2021',e:'✨'},{t:'蛋壳镶嵌·城市肌理',y:'2022',e:'🏙️'},{t:'变涂漆艺笔记本套装',y:'2024',e:'📒'}]},
+  {id:4,name:'方德辉',nameEn:'Fang Dehui',craft:'福州脱胎漆器（螺钿镶嵌）',region:'福建省福州市台江区',born:'福建福州台江',age:'72岁',years:'50年',level:'国家级传承人',ls:'国家级',char:'螺',tags:['螺钿镶嵌','软螺钿','硬螺钿','中国工艺美术大师','国家级非遗'],bio:'方德辉，1953年生于福州台江，国家级非物质文化遗产（福州脱胎漆器髹饰技艺）代表性传承人，中国工艺美术大师，享受国务院政府特殊津贴。从事螺钿镶嵌工艺五十年，软硬螺钿皆精，尤以软螺钿著称，作品虹彩流动、精美绝伦。曾赴法国、意大利举办个人漆艺展，是福州漆艺走向世界的重要推动者。',works:[{t:'软螺钿·百鸟朝凤屏风',y:'2014',e:'🦚'},{t:'硬螺钿·山水四条屏',y:'2018',e:'🏔️'},{t:'螺钿脱胎·云鹤茶盘',y:'2021',e:'🍵'}]}
 ];
 
-function showPage(page) {
-  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-  document.getElementById(page).classList.add('active');
-  window.scrollTo(0, 0);
-  if (page === 'list') renderList();
+let cur=null,btype=null,cfilter='all';
+
+function showPage(p){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById(p).classList.add('active');window.scrollTo(0,0);if(p==='list')renderList();if(p==='home')renderPreview();}
+function goSec(id){showPage('home');setTimeout(()=>document.getElementById(id)?.scrollIntoView({behavior:'smooth'}),60);}
+
+function renderPreview(){
+  document.getElementById('previewGrid').innerHTML=data.map(c=>`
+    <div class="pv-card" onclick="showDetail(${c.id})">
+      <div class="pv-img">${c.char}</div>
+      <div class="pv-body"><div class="pv-craft">${c.craft}</div><div class="pv-name">${c.name}</div><div class="pv-region">📍 ${c.region}</div></div>
+    </div>`).join('');
 }
 
-function renderList() {
-  const grid = document.getElementById('listGrid');
-  grid.innerHTML = craftsmen.map(c => `
-    <div class="list-card" onclick="showDetail(${c.id})">
-      <div class="list-card-img">
-        <div class="card-img-placeholder" data-char="${c.char}" style="height:100%"></div>
+function renderList(f){
+  f=f||cfilter;
+  const d=f==='all'?data:data.filter(c=>c.ls===f||c.craft.includes(f));
+  document.getElementById('listGrid').innerHTML=d.map(c=>`
+    <div class="lcard" onclick="showDetail(${c.id})">
+      <div class="lcard-img">${c.char}<span class="lcard-badge ${c.ls==='国家级'?'nat':'prov'}">${c.level}</span></div>
+      <div class="lcard-body">
+        <div class="lcard-craft">${c.craft}</div>
+        <div class="lcard-name">${c.name}</div>
+        <div class="lcard-region">📍 ${c.region} · ${c.age}</div>
+        <div class="lcard-bio">${c.bio}</div>
       </div>
-      <div class="list-card-body">
-        <div class="list-card-craft">${c.craft}</div>
-        <div class="list-card-name">${c.name}</div>
-        <div class="list-card-region">📍 ${c.region}</div>
-        <div class="list-card-desc">${c.bio}</div>
-      </div>
-      <div class="list-card-footer">
-        <span class="level-badge ${c.levelShort === '国家级' ? 'level-national' : 'level-provincial'}">${c.level}</span>
-        <span class="card-view-btn">查看详情 →</span>
-      </div>
-    </div>
-  `).join('');
-
-  document.querySelectorAll('.filter-btn').forEach(btn => {
-    btn.addEventListener('click', function() {
-      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-      this.classList.add('active');
-    });
-  });
+      <div class="lcard-foot"><span class="lcard-view">查看详情 →</span></div>
+    </div>`).join('');
 }
 
-function showDetail(id) {
-  const c = craftsmen[id];
-  document.getElementById('detailImg').setAttribute('data-char', c.char);
-  document.getElementById('detailLevel').textContent = c.level;
-  document.getElementById('detailCraft').textContent = c.craft;
-  document.getElementById('detailName').textContent = c.name;
-  document.getElementById('detailNameEn').textContent = c.nameEn;
-  document.getElementById('detailRegion').textContent = c.region;
-  document.getElementById('detailYears').textContent = c.years;
-  document.getElementById('detailLevelText').textContent = c.levelShort;
-  document.getElementById('detailBio').textContent = c.bio;
-  document.getElementById('detailTags').innerHTML = c.tags.map(t => `<span class="detail-tag">${t}</span>`).join('');
-  document.getElementById('worksGrid').innerHTML = c.works.map(w => `
-    <div class="work-item">
-      <div class="work-img">${w.emoji}</div>
-      <div class="work-info">
-        <div class="work-title">${w.title}</div>
-        <div class="work-year">${w.year}</div>
-      </div>
-    </div>
-  `).join('');
+function filterList(v,btn){cfilter=v;document.querySelectorAll('.fb').forEach(b=>b.classList.remove('active'));btn.classList.add('active');renderList(v);}
+
+function showDetail(id){
+  cur=data[id];
+  const img=document.getElementById('dImg');
+  img.innerHTML=`<div class="det-badge">${cur.level}</div>${cur.char}`;
+  document.getElementById('dCraft').textContent=cur.craft;
+  document.getElementById('dName').textContent=cur.name;
+  document.getElementById('dEn').textContent=cur.nameEn;
+  document.getElementById('dBorn').textContent=cur.born;
+  document.getElementById('dAge').textContent=cur.age;
+  document.getElementById('dYears').textContent=cur.years;
+  document.getElementById('dLevel').textContent=cur.ls;
+  document.getElementById('dBio').textContent=cur.bio;
+  document.getElementById('dTags').innerHTML=cur.tags.map(t=>`<span class="dtag">${t}</span>`).join('');
+  document.getElementById('dWorks').innerHTML=cur.works.map(w=>`<div class="work-item"><div class="work-img">${w.e}</div><div class="work-info"><div class="work-title">${w.t}</div><div class="work-year">${w.y}</div></div></div>`).join('');
+  document.getElementById('btnOff').onclick=()=>openModal('offline');
+  document.getElementById('btnOn').onclick=()=>openModal('online');
   showPage('detail');
 }
 
-renderList();
-</script>
+function openModal(type){
+  btype=type;
+  const off=type==='offline';
+  document.getElementById('mBadge').textContent=off?'线下学习预约':'线上交流预约';
+  document.getElementById('mBadge').className='modal-type-badge '+(off?'offline-badge':'online-badge');
+  document.getElementById('mTitle').textContent=off?`预约与 ${cur.name} 线下学习`:`预约与 ${cur.name} 线上交流`;
+  document.getElementById('mSub').textContent=off?`工作室：${cur.region} · 请至少提前3天预约`:'将通过微信视频或腾讯会议进行在线交流';
+  document.getElementById('dLabel').textContent=off?'期望到访日期 *':'期望通话日期 *';
+  document.getElementById('mMsg').placeholder=off?'请简述学习目的、基础，或希望学习的具体工艺…':'请简述希望交流的内容，如工艺咨询、作品定制等…';
+  document.getElementById('mSubmit').className='fsub '+(off?'fsub-off':'fsub-on');
+  document.getElementById('mForm').style.display='block';
+  document.getElementById('mSuccess').style.display='none';
+  document.getElementById('overlay').classList.add('open');
+}
 
+function submitForm(){
+  const off=btype==='offline';
+  document.getElementById('mForm').style.display='none';
+  document.getElementById('mSuccess').style.display='block';
+  document.getElementById('mSuccessDesc').innerHTML=off
+    ?`已收到您的线下学习预约，<br>将在 <strong>1个工作日</strong> 内联系您确认时间。<br><br>传承人：${cur.name}<br>工作室：${cur.region}`
+    :`已收到您的线上交流预约，<br>将在 <strong>24小时</strong> 内发送会议链接至您手机。<br><br>传承人：${cur.name}`;
+}
+
+function closeModal(){document.getElementById('overlay').classList.remove('open');}
+function closeOut(e){if(e.target===document.getElementById('overlay'))closeModal();}
+
+renderPreview();renderList();
+</script>
 </body>
 </html>
